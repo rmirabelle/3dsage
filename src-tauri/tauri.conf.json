@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "3DSage",
+  "mainBinaryName": "3dsage",
+  "version": "0.1.0",
+  "identifier": "com.robmirabelle.sage3d",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:14710",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "3D Sage",
+        "width": 760,
+        "height": 720,
+        "minWidth": 520,
+        "minHeight": 480,
+        "visible": false,
+        "decorations": false,
+        "transparent": false,
+        "shadow": true,
+        "backgroundColor": "#22252f"
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "resources": ["icons/icon.ico"],
+    "windows": {
+      "nsis": {
+        "template": "installer.nsi"
+      }
+    }
+  }
+}

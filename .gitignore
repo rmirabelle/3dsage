@@ -1,0 +1,17 @@
+node_modules
+dist
+*.local
+
+src-tauri/target
+src-tauri/gen
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.log
+icon-pack.zip
+
+# TypeScript build cache
+*.tsbuildinfo

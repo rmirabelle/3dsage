@@ -1,0 +1,404 @@
+/* Tailwind looks for class names only in src, so edits to docs such as README.md do not touch the styles. */
+@import "tailwindcss" source(".");
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-accent-300: #7393f9;
+  --color-accent-400: #4b76f7;
+  --color-accent-500: #3a62e0;
+  --color-secondary-300: #c9ecff;
+  --color-secondary-400: #a9ddf8;
+  --color-zinc-950: #22252f;
+  --color-zinc-900: #2a2d38;
+  --color-zinc-800: #393d4d;
+}
+
+:root {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  color: #d4d4d8;
+  background: #22252f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --accent: #4b76f7;
+  --accent-hover: #7393f9;
+  --secondary: #a9ddf8;
+  --secondary-hover: #c9ecff;
+  --bg: #22252f;
+  --panel: #2a2d38;
+  --panel-raised: #303440;
+  --border: #393d4d;
+  --muted: #8c91a1;
+  --dialog-header-padding: 12px 14px;
+  --dialog-footer-padding: 10px 14px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font-size: 13px; user-select: none; }
+button, input, textarea, select { font: inherit; }
+button { border: 0; }
+*:focus, *:focus-visible { outline: none; }
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #454a5c;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: #5a6074; background-clip: padding-box; }
+
+[data-tauri-drag-region] { -webkit-app-region: drag; }
+
+.app-shell { height: 100%; display: flex; flex-direction: column; background: var(--bg); }
+.titlebar {
+  height: 38px;
+  flex: 0 0 38px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid rgba(57, 61, 77, .85);
+  background: #1d2029;
+}
+.brand { display: flex; align-items: center; gap: 6px; padding: 0 13px; pointer-events: none; }
+.brand img { width: 18px; height: 18px; }
+.brand span { color: var(--secondary); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+/* Shown in a dev build only, so a dev window is not taken for the installed app. */
+.dev-badge {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #1d2029;
+  background: #f5b84a;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+/* The menu bar under the title bar, like a standard Windows menu. */
+.menubar {
+  height: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  align-items: stretch;
+  padding: 0 5px;
+  border-bottom: 1px solid rgba(57, 61, 77, .85);
+  background: #1f222b;
+}
+.menubar-root { position: relative; display: flex; }
+.menubar-root > button {
+  padding: 0 10px;
+  color: #c3c7d0;
+  background: transparent;
+  font-size: 12px;
+  cursor: default;
+}
+.menubar-root > button:hover,
+.menubar-root > button.active { color: #f1f2f4; background: rgba(255,255,255,.08); }
+.menubar-dropdown {
+  min-width: 240px;
+  position: absolute;
+  z-index: 150;
+  top: 100%;
+  left: 0;
+  padding: 5px;
+  border: 1px solid #3c4150;
+  border-radius: 0 0 8px 8px;
+  background: rgba(31,34,43,.98);
+  box-shadow: 0 16px 38px rgba(0,0,0,.52);
+}
+.menubar-dropdown button {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 9px;
+  border-radius: 5px;
+  color: #d1d4dc;
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+  cursor: default;
+}
+.menubar-dropdown button:hover:not(:disabled) { color: #f4f4f5; background: #303541; }
+.menubar-dropdown button:disabled { opacity: .45; }
+.menubar-item-icon { width: 15px; display: grid; place-items: center; color: var(--accent); }
+.menubar-item-label { flex: 1; }
+.menubar-dropdown small { color: #7f8595; font-size: 11px; }
+.menubar-divider { height: 1px; margin: 4px 7px; background: #3a3f4d; }
+/* The update notice sits at the right of the menu bar; the title bar holds no buttons. */
+.menubar-end { display: flex; align-items: center; margin-left: auto; padding-right: 3px; }
+.update-notice {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border-radius: 5px;
+  color: #ffffff;
+  background: var(--accent);
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.update-notice:hover { background: var(--accent-hover); }
+.window-controls { display: flex; align-items: stretch; }
+.titlebar-spacer { flex: 1; }
+.window-controls button {
+  width: 46px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #a1a1aa;
+  background: transparent;
+}
+.window-controls button.hovered { color: white; background: rgba(255,255,255,.08); }
+.window-controls .window-close.hovered { background: #c42b1c; }
+.window-controls svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.button.primary { color: #ffffff; background: var(--accent); font-weight: 800; }
+.button.primary:hover { background: var(--accent-hover); }
+.button.secondary { color: #d4d4d8; background: #343844; border: 1px solid #474c5e; }
+.button.secondary:hover { background: #3d4251; }
+.button:disabled { opacity: .45; cursor: default; }
+
+/* The work area: the drop zone, or the image in work with its progress and result. */
+.work-area {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  overflow: auto;
+}
+.notice {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px 9px 12px;
+  border: 1px solid rgba(248,113,113,.4);
+  border-radius: 8px;
+  color: #fecaca;
+  background: rgba(127,29,29,.28);
+  font-size: 12px;
+  line-height: 1.45;
+  user-select: text;
+}
+.notice svg { flex: 0 0 auto; margin-top: 1px; color: #f87171; }
+.notice span { flex: 1; white-space: pre-wrap; }
+.notice button { display: grid; place-items: center; padding: 3px; border-radius: 4px; color: #fecaca; background: transparent; cursor: pointer; }
+.notice button:hover { background: rgba(255,255,255,.1); }
+
+.drop-zone {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border: 2px dashed #4a5064;
+  border-radius: 14px;
+  color: #a4a9b8;
+  background: var(--panel);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.drop-zone img { width: 84px; height: 84px; margin-bottom: 8px; }
+.drop-zone strong { color: #eceef2; font-size: 18px; font-weight: 750; }
+.drop-zone span { max-width: 380px; font-size: 13px; line-height: 1.5; }
+.drop-zone small { max-width: 380px; margin-top: 6px; color: #7f8595; font-size: 11px; line-height: 1.5; }
+.drop-zone:hover { border-color: #626a80; background: var(--panel-raised); }
+/* While an image is dragged over the window. */
+.drop-zone.target,
+.job.target { border-color: var(--accent); background: rgba(75,118,247,.1); }
+
+.job {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--panel);
+}
+/* The image takes the space the status under it leaves. */
+.job-image {
+  flex: 1;
+  min-height: 120px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  color: #5a6074;
+  background: #1d2029;
+}
+.job-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.job-name { max-width: 100%; overflow: hidden; color: #c8cbd3; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.job-status { width: min(520px, 100%); flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.job-status small { color: #7f8595; font-size: 11px; text-align: center; }
+.progress { width: 100%; height: 8px; overflow: hidden; border: 1px solid #3f4554; border-radius: 99px; background: #1d2029; }
+.progress i { height: 100%; display: block; border-radius: inherit; background: var(--accent); transition: width .25s ease; }
+/* The amount of work is not known yet (the engine starts): a bar that moves from side to side. */
+.progress.unknown i { animation: progress-slide 1.4s ease-in-out infinite alternate; }
+@keyframes progress-slide { from { margin-left: 0; } to { margin-left: 70%; } }
+.progress-text { width: 100%; display: flex; justify-content: space-between; gap: 12px; color: #c8cbd3; font-size: 12px; }
+.progress-text b { color: #eceef2; font-weight: 700; }
+.job-result { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; }
+.job-result.success { color: #c9f7c8; }
+.job-result.success svg { color: #4ade80; }
+.job-result.error { color: #fecaca; }
+.job-result.error svg { color: #f87171; }
+.job-path { max-width: 100%; color: #a4a9b8; font-size: 11px; text-align: center; word-break: break-all; user-select: text; }
+.job-error {
+  width: 100%;
+  max-height: 150px;
+  margin: 0;
+  padding: 9px 11px;
+  overflow: auto;
+  border: 1px solid #3f4554;
+  border-radius: 7px;
+  color: #fecaca;
+  background: #1d2029;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.job-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* The bottom line: where finished models go; a click opens that folder. */
+.status-bar {
+  height: 26px;
+  flex: 0 0 26px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-top: 1px solid rgba(57, 61, 77, .85);
+  color: #7f8595;
+  background: #1f222b;
+  font-size: 11px;
+}
+.status-bar button { min-width: 0; overflow: hidden; padding: 0; color: var(--secondary); background: transparent; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.status-bar button:hover { color: var(--secondary-hover); text-decoration: underline; }
+
+.about-dialog-overlay {
+  position: fixed;
+  z-index: 160;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(12,14,19,.76);
+  backdrop-filter: blur(4px);
+}
+.about-dialog {
+  width: min(460px, 100%);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(75,118,247,.3);
+  border-radius: 14px;
+  color: #d9dce3;
+  background: #242832;
+  box-shadow: 0 28px 90px rgba(0,0,0,.7);
+}
+.about-dialog-close {
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: #8f94a3;
+  background: transparent;
+  cursor: pointer;
+}
+.about-dialog-close:hover { color: #f4f4f5; background: rgba(255,255,255,.07); }
+.about-dialog-content {
+  min-height: 243.5px;
+  display: grid;
+  grid-template-columns: 154px 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 17px 26px 14.5px;
+  background: radial-gradient(circle at 22% 46%, rgba(75,118,247,.075), transparent 38%), linear-gradient(180deg, #292d37, #242832);
+}
+/* The app icon stands alone, with no frame around it. */
+.about-app-icon {
+  width: 154px;
+  height: 154px;
+  display: grid;
+  place-items: center;
+}
+.about-app-icon img { width: 154px; height: 154px; object-fit: contain; }
+.about-dialog-copy { min-width: 0; }
+.about-dialog-copy h2 { margin: 0; color: var(--secondary); font-size: 24px; font-weight: 750; letter-spacing: -.02em; }
+.about-version { margin-top: 3px; color: #848a9a; font-size: 11px; }
+.about-dialog-copy > p { margin: 14px 0 4px; color: #eceef2; font-size: 13px; line-height: 1.4; }
+.about-dialog-copy > span { color: #858b9a; font-size: 11px; }
+.about-update-button {
+  min-height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 0 11px;
+  border: 1px solid #494f60;
+  border-radius: 6px;
+  color: #d8dbe2;
+  background: #30343f;
+  font-size: 11px;
+  cursor: pointer;
+}
+.about-update-button:hover { border-color: #626a7d; color: #f4f4f5; background: #393e4b; }
+.about-update-button svg { color: var(--secondary); }
+.about-update-result { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 18px; }
+.about-update-result small { color: #858b9a; font-size: 10px; line-height: 1.45; }
+.about-update-status { display: flex; align-items: flex-start; gap: 7px; margin-top: 19px; color: #c8cbd3; font-size: 11px; line-height: 1.45; }
+.about-update-result .about-update-status { margin-top: 0; }
+.about-update-status.success { color: #c9f7c8; }
+.about-update-status.success svg { flex: 0 0 auto; color: var(--accent); }
+.about-update-status.error { color: #fecaca; }
+.about-update-status.error svg { flex: 0 0 auto; color: #f87171; }
+.about-update-available { display: flex; align-items: center; gap: 7px; color: #eff1f4; font-size: 12px; font-weight: 650; }
+.about-update-available svg { color: var(--accent); }
+.about-update-link { display: flex; align-items: center; gap: 5px; padding: 3px 0; color: var(--secondary); background: transparent; font-size: 10px; cursor: pointer; }
+.about-update-link:hover { color: var(--secondary-hover); }
+.about-install-button { min-height: 34px; margin-top: 3px; font-size: 11px; }
+.about-update-progress { width: 100%; height: 6px; overflow: hidden; border: 1px solid #3f4554; border-radius: 99px; background: #1d2029; }
+.about-update-progress i { height: 100%; display: block; border-radius: inherit; background: var(--accent); transition: width .15s ease; }
+.about-dialog-actions { display: flex; justify-content: flex-end; padding: var(--dialog-footer-padding); border-top: 1px solid #3a3e4d; background: #20242d; }
+.about-dialog-actions .button { min-height: 35px; padding: 0 15px; }
+
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Shown instead of a blank window when the app crashes. */
+.crash-screen { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; height: 100vh; padding: 32px; overflow: auto; color: #e6e9f2; background: #15171d; }
+.crash-screen h1 { margin: 0; font-size: 18px; }
+.crash-screen pre { max-width: 100%; margin: 0; color: #fecaca; font-size: 12px; white-space: pre-wrap; user-select: text; }
